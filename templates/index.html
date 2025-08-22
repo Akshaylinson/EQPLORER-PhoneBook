@@ -1,0 +1,649 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EQPLORER PhoneBook Pro</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #4361ee;
+            --secondary: #3a0ca3;
+            --accent: #f72585;
+            --light: #f8f9fa;
+            --dark: #212529;
+            --success: #4cc9f0;
+            --warning: #f9c74f;
+            --danger: #f94144;
+            --gray: #6c757d;
+            --card-shadow: 0 10px 20px rgba(0, 0, 0, 0.12), 0 4px 8px rgba(0, 0, 0, 0.06);
+            --transition: all 0.3s ease;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: var(--dark);
+            line-height: 1.6;
+            padding: 20px;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 1100px;
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 16px;
+            padding: 30px;
+            box-shadow: var(--card-shadow);
+            backdrop-filter: blur(10px);
+            margin: 20px;
+        }
+
+        header {
+            text-align: center;
+            margin-bottom: 30px;
+            position: relative;
+        }
+
+        .logo {
+            width: 80px;
+            height: 80px;
+            background: var(--primary);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 15px;
+            box-shadow: 0 5px 15px rgba(67, 97, 238, 0.3);
+        }
+
+        .logo i {
+            font-size: 2.5rem;
+            color: white;
+        }
+
+        h1 {
+            color: var(--primary);
+            font-size: 2.5rem;
+            margin-bottom: 5px;
+            font-weight: 700;
+        }
+
+        .subtitle {
+            color: var(--gray);
+            font-size: 1.1rem;
+            margin-bottom: 20px;
+        }
+
+        .app-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 25px;
+        }
+
+        @media (max-width: 900px) {
+            .app-container {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .card {
+            background: white;
+            padding: 25px;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+            transition: var(--transition);
+            border: 1px solid rgba(0, 0, 0, 0.05);
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--card-shadow);
+        }
+
+        .card-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 20px;
+            padding-bottom: 15px;
+            border-bottom: 2px solid var(--light);
+        }
+
+        .card-header i {
+            font-size: 1.5rem;
+            color: var(--primary);
+            margin-right: 12px;
+        }
+
+        h2 {
+            color: var(--secondary);
+            font-size: 1.5rem;
+            font-weight: 600;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 500;
+            color: var(--dark);
+        }
+
+        input[type="text"] {
+            width: 100%;
+            padding: 14px 16px;
+            border: 2px solid #e9ecef;
+            border-radius: 8px;
+            font-size: 16px;
+            transition: var(--transition);
+        }
+
+        input[type="text"]:focus {
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(67, 97, 238, 0.2);
+            outline: none;
+        }
+
+        button {
+            padding: 14px 25px;
+            background: var(--primary);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 16px;
+            font-weight: 600;
+            transition: var(--transition);
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        button i {
+            margin-right: 8px;
+        }
+
+        button:hover {
+            background: var(--secondary);
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(67, 97, 238, 0.4);
+        }
+
+        .btn-search {
+            background: var(--success);
+        }
+
+        .btn-search:hover {
+            background: #3a9ec4;
+        }
+
+        .contacts-list {
+            max-height: 300px;
+            overflow-y: auto;
+            margin-top: 20px;
+        }
+
+        .contact-item {
+            padding: 15px;
+            border-radius: 8px;
+            background: var(--light);
+            margin-bottom: 12px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            transition: var(--transition);
+            border-left: 4px solid var(--primary);
+        }
+
+        .contact-item:hover {
+            transform: translateX(5px);
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+        }
+
+        .contact-info {
+            flex: 1;
+        }
+
+        .contact-name {
+            font-weight: 600;
+            color: var(--dark);
+            margin-bottom: 5px;
+        }
+
+        .contact-phone {
+            color: var(--gray);
+            font-size: 0.95rem;
+        }
+
+        .contact-actions {
+            display: flex;
+            gap: 10px;
+        }
+
+        .action-btn {
+            background: none;
+            border: none;
+            color: var(--gray);
+            cursor: pointer;
+            font-size: 1rem;
+            padding: 8px;
+            border-radius: 50%;
+            width: 36px;
+            height: 36px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .action-btn:hover {
+            background: rgba(0, 0, 0, 0.05);
+            transform: none;
+            box-shadow: none;
+        }
+
+        .btn-edit {
+            color: var(--warning);
+        }
+
+        .btn-delete {
+            color: var(--danger);
+        }
+
+        .search-results {
+            background-color: #eef7ff;
+            border-left: 4px solid var(--success);
+        }
+
+        .no-contacts {
+            text-align: center;
+            color: var(--gray);
+            padding: 30px;
+            background: var(--light);
+            border-radius: 8px;
+        }
+
+        .no-contacts i {
+            font-size: 3rem;
+            color: #ced4da;
+            margin-bottom: 15px;
+        }
+
+        .stats {
+            display: flex;
+            justify-content: space-around;
+            margin-top: 25px;
+            text-align: center;
+        }
+
+        .stat-item {
+            padding: 15px;
+        }
+
+        .stat-value {
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--primary);
+            margin-bottom: 5px;
+        }
+
+        .stat-label {
+            color: var(--gray);
+            font-size: 0.9rem;
+        }
+
+        .notification {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            padding: 15px 20px;
+            border-radius: 8px;
+            background: white;
+            box-shadow: var(--card-shadow);
+            display: flex;
+            align-items: center;
+            transform: translateX(150%);
+            transition: transform 0.3s ease;
+            z-index: 1000;
+        }
+
+        .notification.show {
+            transform: translateX(0);
+        }
+
+        .notification i {
+            margin-right: 10px;
+            font-size: 1.2rem;
+        }
+
+        .notification.success {
+            border-left: 4px solid var(--success);
+        }
+
+        .notification.error {
+            border-left: 4px solid var(--danger);
+        }
+
+        footer {
+            text-align: center;
+            margin-top: 30px;
+            padding-top: 20px;
+            border-top: 1px solid var(--light);
+            color: var(--gray);
+            font-size: 0.9rem;
+        }
+
+        /* Custom scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: #f1f1f1;
+            border-radius: 10px;
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: var(--primary);
+            border-radius: 10px;
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: var(--secondary);
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <div class="logo">
+                <i class="fas fa-address-book"></i>
+            </div>
+            <h1>EQPLORER PhoneBook</h1>
+            <p class="subtitle">Professional Contact Management Solution</p>
+        </header>
+
+        <div class="app-container">
+            <div class="card">
+                <div class="card-header">
+                    <i class="fas fa-user-plus"></i>
+                    <h2>Add New Contact</h2>
+                </div>
+                <form id="addForm">
+                    <div class="form-group">
+                        <label for="name">Full Name</label>
+                        <input type="text" id="name" placeholder="Enter full name" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="phone">Phone Number</label>
+                        <input type="text" id="phone" placeholder="Enter phone number" required>
+                    </div>
+                    <button type="submit"><i class="fas fa-save"></i> Save Contact</button>
+                </form>
+            </div>
+
+            <div class="card">
+                <div class="card-header">
+                    <i class="fas fa-search"></i>
+                    <h2>Search Contacts</h2>
+                </div>
+                <form id="searchForm">
+                    <div class="form-group">
+                        <label for="search">Search by Name</label>
+                        <input type="text" id="search" placeholder="Enter name to search">
+                    </div>
+                    <button type="submit" class="btn-search"><i class="fas fa-search"></i> Search</button>
+                </form>
+                
+                <div id="searchResults">
+                    <h3>Search Results</h3>
+                    <div id="resultsContainer"></div>
+                </div>
+            </div>
+
+            <div class="card" style="grid-column: 1 / -1;">
+                <div class="card-header">
+                    <i class="fas fa-users"></i>
+                    <h2>All Contacts</h2>
+                </div>
+                <div class="stats">
+                    <div class="stat-item">
+                        <div class="stat-value" id="totalContacts">0</div>
+                        <div class="stat-label">Total Contacts</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-value" id="recentAdded">0</div>
+                        <div class="stat-label">Recently Added</div>
+                    </div>
+                </div>
+                <div class="contacts-list" id="contactsContainer">
+                    <!-- Contacts will be displayed here -->
+                </div>
+            </div>
+        </div>
+
+        <footer>
+            <p>© 2023 EQPLORER PhoneBook Pro | Designed with <i class="fas fa-heart" style="color: var(--accent);"></i></p>
+        </footer>
+    </div>
+
+    <div class="notification" id="notification">
+        <i class="fas fa-check-circle"></i>
+        <span id="notificationText">Operation completed successfully</span>
+    </div>
+
+    <script>
+        // Data storage
+        let contacts = JSON.parse(localStorage.getItem('phonebookContacts')) || [];
+        let editMode = false;
+        let currentEditId = null;
+
+        // DOM Elements
+        const addForm = document.getElementById('addForm');
+        const searchForm = document.getElementById('searchForm');
+        const contactsContainer = document.getElementById('contactsContainer');
+        const resultsContainer = document.getElementById('resultsContainer');
+        const totalContactsEl = document.getElementById('totalContacts');
+        const recentAddedEl = document.getElementById('recentAdded');
+        const notification = document.getElementById('notification');
+        const notificationText = document.getElementById('notificationText');
+
+        // Initialize the app
+        function initApp() {
+            displayContacts();
+            updateStats();
+            
+            // Form event listeners
+            addForm.addEventListener('submit', handleAddContact);
+            searchForm.addEventListener('submit', handleSearch);
+        }
+
+        // Display all contacts
+        function displayContacts() {
+            if (contacts.length === 0) {
+                contactsContainer.innerHTML = `
+                    <div class="no-contacts">
+                        <i class="fas fa-address-book"></i>
+                        <p>No contacts yet. Add some above!</p>
+                    </div>
+                `;
+                return;
+            }
+            
+            contactsContainer.innerHTML = '';
+            contacts.forEach(contact => {
+                const contactEl = document.createElement('div');
+                contactEl.className = 'contact-item';
+                contactEl.innerHTML = `
+                    <div class="contact-info">
+                        <div class="contact-name">${contact.name}</div>
+                        <div class="contact-phone">${contact.phone}</div>
+                    </div>
+                    <div class="contact-actions">
+                        <button class="action-btn btn-edit" onclick="editContact('${contact.id}')">
+                            <i class="fas fa-edit"></i>
+                        </button>
+                        <button class="action-btn btn-delete" onclick="deleteContact('${contact.id}')">
+                            <i class="fas fa-trash-alt"></i>
+                        </button>
+                    </div>
+                `;
+                contactsContainer.appendChild(contactEl);
+            });
+        }
+
+        // Handle add contact form submission
+        function handleAddContact(e) {
+            e.preventDefault();
+            
+            const nameInput = document.getElementById('name');
+            const phoneInput = document.getElementById('phone');
+            
+            const name = nameInput.value.trim();
+            const phone = phoneInput.value.trim();
+            
+            if (!name || !phone) {
+                showNotification('Please fill in all fields', 'error');
+                return;
+            }
+            
+            if (editMode) {
+                // Update existing contact
+                const index = contacts.findIndex(contact => contact.id === currentEditId);
+                if (index !== -1) {
+                    contacts[index].name = name;
+                    contacts[index].phone = phone;
+                    showNotification('Contact updated successfully', 'success');
+                }
+                editMode = false;
+                currentEditId = null;
+                addForm.querySelector('button').innerHTML = '<i class="fas fa-save"></i> Save Contact';
+            } else {
+                // Add new contact
+                const newContact = {
+                    id: Date.now().toString(),
+                    name,
+                    phone,
+                    date: new Date().toISOString()
+                };
+                
+                contacts.unshift(newContact);
+                showNotification('Contact added successfully', 'success');
+            }
+            
+            // Save to localStorage
+            localStorage.setItem('phonebookContacts', JSON.stringify(contacts));
+            
+            // Reset form and update UI
+            addForm.reset();
+            displayContacts();
+            updateStats();
+        }
+
+        // Handle search form submission
+        function handleSearch(e) {
+            e.preventDefault();
+            
+            const searchInput = document.getElementById('search');
+            const searchTerm = searchInput.value.trim().toLowerCase();
+            
+            if (!searchTerm) {
+                resultsContainer.innerHTML = '<p>Please enter a search term</p>';
+                return;
+            }
+            
+            const results = contacts.filter(contact => 
+                contact.name.toLowerCase().includes(searchTerm)
+            );
+            
+            if (results.length === 0) {
+                resultsContainer.innerHTML = '<p>No contacts found</p>';
+                return;
+            }
+            
+            resultsContainer.innerHTML = '';
+            results.forEach(contact => {
+                const contactEl = document.createElement('div');
+                contactEl.className = 'contact-item search-results';
+                contactEl.innerHTML = `
+                    <div class="contact-info">
+                        <div class="contact-name">${contact.name}</div>
+                        <div class="contact-phone">${contact.phone}</div>
+                    </div>
+                `;
+                resultsContainer.appendChild(contactEl);
+            });
+        }
+
+        // Edit contact
+        function editContact(id) {
+            const contact = contacts.find(contact => contact.id === id);
+            if (!contact) return;
+            
+            document.getElementById('name').value = contact.name;
+            document.getElementById('phone').value = contact.phone;
+            
+            editMode = true;
+            currentEditId = id;
+            addForm.querySelector('button').innerHTML = '<i class="fas fa-edit"></i> Update Contact';
+            
+            // Scroll to form
+            addForm.scrollIntoView({ behavior: 'smooth' });
+        }
+
+        // Delete contact
+        function deleteContact(id) {
+            if (!confirm('Are you sure you want to delete this contact?')) return;
+            
+            contacts = contacts.filter(contact => contact.id !== id);
+            localStorage.setItem('phonebookContacts', JSON.stringify(contacts));
+            
+            displayContacts();
+            updateStats();
+            showNotification('Contact deleted successfully', 'success');
+        }
+
+        // Update statistics
+        function updateStats() {
+            totalContactsEl.textContent = contacts.length;
+            
+            // Calculate recently added (last 24 hours)
+            const oneDayAgo = new Date();
+            oneDayAgo.setDate(oneDayAgo.getDate() - 1);
+            
+            const recent = contacts.filter(contact => {
+                const contactDate = new Date(contact.date);
+                return contactDate > oneDayAgo;
+            });
+            
+            recentAddedEl.textContent = recent.length;
+        }
+
+        // Show notification
+        function showNotification(message, type) {
+            notification.className = 'notification ' + type;
+            notificationText.textContent = message;
+            notification.classList.add('show');
+            
+            setTimeout(() => {
+                notification.classList.remove('show');
+            }, 3000);
+        }
+
+        // Initialize the application
+        document.addEventListener('DOMContentLoaded', initApp);
+    </script>
+</body>
+</html>
